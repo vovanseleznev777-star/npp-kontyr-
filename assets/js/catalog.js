@@ -1,4 +1,4 @@
-/* НПП «Контур+» — каталог: фильтры, поиск, сортировка, карточка товара. Всё локально. */
+/* НПП «Контур+» — каталог: фильтры, поиск, сортировка. Всё локально. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -7,12 +7,12 @@
   if (!dataEl || !grid) return;
 
   const data = JSON.parse(dataEl.textContent);
-  const byId = Object.fromEntries(data.products.map((p) => [p.id, p]));
   const cardById = Object.fromEntries($$('.product-card[data-id]', grid).map((c) => [c.dataset.id, c]));
   const ctaCard = $('[data-cta-card]', grid);
   const empty = $('[data-empty]');
   const countEl = $('[data-count]');
   const tabs = $$('[data-cat-tab]');
+  const stockInput = $('input[name="stock"]');
   const appInputs = $$('input[name="app"]');
   const methodInputs = $$('input[name="method"]');
   const search = $('[data-search]');
@@ -24,7 +24,7 @@
   const filtersCount = $('[data-filters-count]');
   const baseTitle = document.title;
 
-  const state = { cat: 'all', apps: new Set(), methods: new Set(), q: '', sort: 'default' };
+  const state = { cat: 'all', inStock: false, apps: new Set(), methods: new Set(), q: '', sort: 'default' };
   const norm = (s) => String(s).toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
   const plural = (n, forms) => {
     const a = n % 10, b = n % 100;
@@ -38,6 +38,7 @@
     const q = norm(state.q);
     const list = data.products.filter((p) => {
       if (state.cat !== 'all' && p.cat !== state.cat) return false;
+      if (state.inStock && !p.stock) return false;
       if (state.apps.size && !p.apps.some((a) => state.apps.has(a))) return false;
       if (state.methods.size && !p.methods.some((m) => state.methods.has(m))) return false;
       if (q) {
@@ -47,7 +48,8 @@
       return true;
     });
     if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
-    else if (state.sort === 'lead') list.sort((a, b) => a.leadMin - b.leadMin || a.order - b.order);
+    else if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+    else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
     else list.sort((a, b) => a.order - b.order);
     return list;
   }
@@ -55,6 +57,7 @@
   function renderChips() {
     const items = [];
     if (state.cat !== 'all') items.push({ kind: 'cat', value: state.cat, label: data.cats[state.cat] });
+    if (state.inStock) items.push({ kind: 'stock', value: 'in', label: 'В наличии' });
     state.apps.forEach((v) => items.push({ kind: 'app', value: v, label: data.apps[v] }));
     state.methods.forEach((v) => items.push({ kind: 'method', value: v, label: data.methods[v] }));
     if (state.q) items.push({ kind: 'q', value: state.q, label: '«' + state.q + '»' });
@@ -62,12 +65,13 @@
       '<button type="button" data-chip-kind="' + it.kind + '" data-chip-value="' + esc(it.value) + '" aria-label="Убрать фильтр: ' + esc(it.label) + '">' +
       esc(it.label) + '<svg aria-hidden="true"><use href="#i-close"/></svg></button>').join('') +
       (items.length > 1 ? '<button type="button" class="reset-all" data-reset>Сбросить всё</button>' : '');
-    const extra = state.apps.size + state.methods.size;
+    const extra = state.apps.size + state.methods.size + (state.inStock ? 1 : 0);
     if (filtersCount) filtersCount.textContent = extra ? '(' + extra + ')' : '';
   }
 
   function syncControls() {
     tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.catTab === state.cat)));
+    if (stockInput) stockInput.checked = state.inStock;
     appInputs.forEach((i) => { i.checked = state.apps.has(i.value); });
     methodInputs.forEach((i) => { i.checked = state.methods.has(i.value); });
     if (search.value !== state.q) search.value = state.q;
@@ -110,12 +114,13 @@
   }
 
   function reset() {
-    state.cat = 'all'; state.apps.clear(); state.methods.clear(); state.q = ''; state.sort = 'default';
+    state.cat = 'all'; state.inStock = false; state.apps.clear(); state.methods.clear(); state.q = ''; state.sort = 'default';
     apply();
   }
 
   /* ---------- Управление ---------- */
   tabs.forEach((t) => t.addEventListener('click', () => { state.cat = t.dataset.catTab; apply(); }));
+  stockInput?.addEventListener('change', () => { state.inStock = stockInput.checked; apply(); });
   appInputs.forEach((i) => i.addEventListener('change', () => { i.checked ? state.apps.add(i.value) : state.apps.delete(i.value); apply(); }));
   methodInputs.forEach((i) => i.addEventListener('change', () => { i.checked ? state.methods.add(i.value) : state.methods.delete(i.value); apply(); }));
   let searchTimer;
@@ -133,6 +138,7 @@
     if (chip) {
       const { chipKind: kind, chipValue: value } = chip.dataset;
       if (kind === 'cat') state.cat = 'all';
+      if (kind === 'stock') state.inStock = false;
       if (kind === 'app') state.apps.delete(value);
       if (kind === 'method') state.methods.delete(value);
       if (kind === 'q') state.q = '';
@@ -144,58 +150,6 @@
     const open = filtersToggle.getAttribute('aria-expanded') !== 'true';
     filtersToggle.setAttribute('aria-expanded', String(open));
     filters.classList.toggle('is-open', open);
-  });
-
-  /* ---------- Карточка товара ---------- */
-  const K = window.Kontur;
-  const dialog = $('[data-dialog]');
-  let currentId = null;
-
-  function fillProduct(p) {
-    currentId = p.id;
-    const img = $('[data-pv-img]', dialog);
-    img.src = p.imgs[0];
-    img.alt = p.name;
-    $('[data-pv-illus]', dialog).hidden = !p.illus;
-    const thumbs = $('[data-pv-thumbs]', dialog);
-    thumbs.innerHTML = p.imgs.length > 1 ? p.imgs.map((src, i) =>
-      '<button type="button" aria-pressed="' + (i === 0) + '" data-pv-thumb="' + esc(src) + '" aria-label="Фото ' + (i + 1) + '"><img src="' + esc(src) + '" alt=""></button>').join('') : '';
-    $('[data-pv-cat]', dialog).textContent = data.cats[p.cat];
-    $('[data-pv-sku]', dialog).textContent = 'Арт. ' + p.sku;
-    $('[data-pv-title]', dialog).textContent = p.name;
-    $('[data-pv-desc]', dialog).textContent = p.desc;
-    $('[data-pv-lead]', dialog).textContent = p.lead;
-    const rows = p.specs.concat([['Применение', p.apps.map((a) => data.apps[a]).join(', ')]]);
-    $('[data-pv-spec]', dialog).innerHTML = rows.map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('');
-  }
-
-  function openProduct(id, trigger) {
-    const p = byId[id];
-    if (!p || !K) return;
-    K.openDialog('product', trigger, () => fillProduct(p));
-  }
-
-  grid.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-product]');
-    if (btn) openProduct(btn.dataset.product, btn);
-  });
-
-  dialog?.addEventListener('click', (e) => {
-    const thumb = e.target.closest('[data-pv-thumb]');
-    if (thumb) {
-      $('[data-pv-img]', dialog).src = thumb.dataset.pvThumb;
-      $$('[data-pv-thumb]', dialog).forEach((b) => b.setAttribute('aria-pressed', String(b === thumb)));
-      return;
-    }
-    const p = byId[currentId];
-    if (!p) return;
-    if (e.target.closest('[data-pv-request]')) {
-      K.openEnquiry({ heading: 'Запросить цену', item: p.name + ' · ' + p.sku, img: p.img, back: true });
-    } else if (e.target.closest('[data-pv-drawing]')) {
-      K.openEnquiry({ heading: 'Изготовить по чертежу', item: p.name, label: 'На основе позиции', img: p.img, back: true });
-    } else if (e.target.closest('[data-back-product]')) {
-      K.openDialog('product', null, () => fillProduct(p));
-    }
   });
 
   /* ---------- Старт: параметры из адреса (?cat=, ?q=) ---------- */

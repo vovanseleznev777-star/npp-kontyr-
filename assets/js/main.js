@@ -465,6 +465,70 @@
     location.href = 'catalog.html' + (q ? '?q=' + encodeURIComponent(q) : '');
   });
 
+  /* ---------- Счётчики цифр («О компании») ---------- */
+  const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const counters = $$('[data-count-to]');
+  if (counters.length && 'IntersectionObserver' in window && !reduceMotion.matches) {
+    counters.forEach((el) => { el.textContent = '0'; });
+    const countIo = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        countIo.unobserve(entry.target);
+        const el = entry.target;
+        const to = Number(el.dataset.countTo);
+        const dur = 1600;
+        const start = performance.now();
+        const tick = (now) => {
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - t, 4);
+          el.textContent = fmt(to * eased);
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => countIo.observe(el));
+  } else {
+    counters.forEach((el) => { el.textContent = fmt(Number(el.dataset.countTo)); });
+  }
+
+  /* ---------- Страница изделия: галерея и количество ---------- */
+  $$('[data-gallery]').forEach((gallery) => {
+    const mainImg = $('[data-gallery-main]', gallery);
+    const thumbs = $$('[data-gallery-src]', gallery);
+    thumbs.forEach((btn) => btn.addEventListener('click', () => {
+      mainImg.src = btn.dataset.gallerySrc;
+      thumbs.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    }));
+  });
+
+  $$('[data-order]').forEach((box) => {
+    const input = $('[data-qty-input]', box);
+    const orderBtn = $('.pd-order', box);
+    const total = $('[data-total]', box);
+    const note = $('[data-qty-note]');
+    const max = Number(input.max) || 999;
+    const price = Number(box.dataset.price);
+    const from = box.dataset.from === '1';
+    const unitName = box.dataset.unit || 'шт.';
+    function update(raw, clampNow) {
+      const wanted = parseInt(raw, 10);
+      let q = wanted;
+      if (!Number.isFinite(q) || q < 1) q = 1;
+      if (q > max) q = max;
+      if (clampNow) input.value = q;
+      if (note) note.hidden = !(Number.isFinite(wanted) && wanted > max);
+      const sum = (from ? 'от ' : '') + fmt(price * q) + ' ₽';
+      total.textContent = sum;
+      orderBtn.dataset.enquiry = box.dataset.name + ' · ' + box.dataset.sku + ' · ' + q + ' ' + unitName + ' · ' + sum;
+    }
+    $('[data-qty-dec]', box).addEventListener('click', () => update(Number(input.value) - 1, true));
+    $('[data-qty-inc]', box).addEventListener('click', () => update(Number(input.value) + 1, true));
+    input.addEventListener('input', () => update(input.value, false));
+    input.addEventListener('change', () => update(input.value, true));
+    update(input.value, true);
+  });
+
   /* ---------- API для страницы каталога ---------- */
   window.Kontur = { openDialog, closeDialog, openEnquiry, openSection, showPanel };
 })();

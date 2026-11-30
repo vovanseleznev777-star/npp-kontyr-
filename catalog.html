@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Каталог запчастей для спецтехники и горно-шахтного оборудования — НПП «Контур+»</title>
-  <meta name="description" content="Каталог деталей собственного производства: запчасти для скребковых конвейеров, шестерни, звёздочки, валы, втулки, оснастка. Изготовление 10–15 дней, доставка по России. Цена — по заявке.">
+  <meta name="description" content="Каталог изделий собственного производства: запчасти для скребковых конвейеров, шестерни, звёздочки, валы, втулки, оснастка. Цены и остатки на складе, доставка по России 3–5 дней.">
   <!-- Демо-макет: закрыт от индексации. Перед запуском убрать. -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#090b0e">
@@ -12,14 +12,24 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://npp-konturplus.ru/" },
-      { "@type": "ListItem", "position": 2, "name": "Каталог продукции", "item": "https://npp-konturplus.ru/catalog/" }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://npp-konturplus.ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Каталог продукции",
+      "item": "https://npp-konturplus.ru/catalog/"
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -80,7 +90,7 @@
       </div>
       <a class="nav-link" href="index.html#services">Услуги</a>
       <a class="nav-link" href="index.html#production">Производство</a>
-      <button class="nav-link" type="button" data-section="О компании">О компании</button>
+      <a class="nav-link" href="index.html#about">О компании</a>
       <a class="nav-link" href="#contacts">Контакты</a>
     </nav>
     <div class="header-actions">
@@ -103,7 +113,7 @@
     </div>
     <a class="m-link" href="index.html#services">Услуги</a>
     <a class="m-link" href="index.html#production">Производство</a>
-    <button class="m-link" type="button" data-section="О компании">О компании</button>
+    <a class="m-link" href="index.html#about">О компании</a>
     <a class="m-link" href="#contacts">Контакты</a>
   </nav>
   <div class="m-contacts">
@@ -132,17 +142,17 @@
             <span class="line-mask" data-anim-rise style="--d:200"><span class="hl">и готовых изделий</span></span>
           </h1>
           <div class="value-chips" data-anim-in style="--d:380">
-            <span class="chip"><svg><use href="#i-clock"/></svg>Изготовление 10–15 дней</span>
-            <span class="chip"><svg><use href="#i-truck"/></svg>Доставка по России</span>
-            <span class="chip"><svg><use href="#i-drawing-s"/></svg>По чертежу или образцу</span>
+            <span class="chip"><svg><use href="#i-truck"/></svg>Доставка по России 3–5 дней</span>
+            <span class="chip"><svg><use href="#i-clock"/></svg>Цены и остатки на складе</span>
+            <span class="chip"><svg><use href="#i-drawing-s"/></svg>Индивидуально — по чертежу</span>
           </div>
         </div>
         <div class="page-hero-side" data-anim-in style="--d:300">
-          <p>Детали для горно-шахтного оборудования, спецтехники, грузовиков и промышленных редукторов. Выберите позицию и оставьте заявку — уточним цену, срок и при необходимости доработаем деталь под ваш чертёж.</p>
+          <p>Изделия собственного производства для горно-шахтного оборудования, спецтехники, грузовиков и промышленных редукторов. Цены и остатки на складе — в каждой карточке, доставка со склада в Новокузнецке по всей России за 3–5 дней.</p>
           <div class="cover-actions">
             <button class="btn btn--primary" type="button" data-enquiry data-heading="Изготовить по чертежу">Нет нужной детали? Отправить чертёж <svg class="arr" width="16" height="16"><use href="#i-arrow"/></svg></button>
           </div>
-          <p class="form-note">Позиции, характеристики и сроки в макете — демонстрационные</p>
+          <p class="form-note">Цены, остатки и характеристики в макете — демонстрационные</p>
         </div>
       </div>
     </div>
@@ -165,6 +175,14 @@
 
       <div class="catalog-layout">
         <aside class="filters" id="filters" data-filters aria-label="Фильтры каталога">
+          <div class="filter-group">
+            <h3>Наличие</h3>
+            <div class="filter-list">
+<!--STOCK:START-->
+              <label class="fcheck"><span><input type="checkbox" name="stock" value="in">Только в наличии</span><small>12</small></label>
+<!--STOCK:END-->
+            </div>
+          </div>
           <div class="filter-group">
             <h3>Применение</h3>
             <div class="filter-list">
@@ -206,7 +224,8 @@
               <label class="sr-only" for="catalog-sort">Сортировка</label>
               <select class="select input" id="catalog-sort" data-sort>
                 <option value="default">По умолчанию</option>
-                <option value="lead">Сначала быстрые сроки</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
                 <option value="name">По названию, А–Я</option>
               </select>
             </div>
@@ -225,266 +244,322 @@
         <article class="product-card cut-sm" data-id="kp-1001">
           <div class="product-media">
             <img src="assets/img/p-chain-holder.webp" alt="Держатель цепи скребкового конвейера С3" width="800" height="1001" loading="eager">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>10–12 дней</span></span>
+            <span class="badges"><span class="badge badge--stock"><span class="dot" aria-hidden="true"></span>В наличии</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Горно-шахтное оборудование</p>
-            <h3 class="product-title"><button type="button" data-product="kp-1001">Держатель цепи скребкового конвейера С3</button></h3>
+            <h3 class="product-title"><a href="catalog/derzhatel-tsepi-konveyera-s3.html">Держатель цепи скребкового конвейера С3</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Сталь 40Х</dd></div>
-              <div><dt>Изготовление</dt><dd>По чертежу / По образцу</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>6 850 ₽</b><span>/ шт.</span></p>
+              <p class="product-stock is-in">В наличии: 48 шт.</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Держатель цепи скребкового конвейера С3 · КП-1001" data-img="assets/img/p-chain-holder.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-1001" aria-label="Подробнее о товаре «Держатель цепи скребкового конвейера С3»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Держатель цепи скребкового конвейера С3 · КП-1001" data-img="assets/img/p-chain-holder.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/derzhatel-tsepi-konveyera-s3.html" aria-label="Подробнее: Держатель цепи скребкового конвейера С3"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="product-card cut-sm" data-id="kp-1002">
           <div class="product-media">
             <img src="assets/img/p-screw-nut.webp" alt="Винт натяжной с гайкой для конвейера С3" width="800" height="1001" loading="eager">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>7–10 дней</span></span>
+            <span class="badges"><span class="badge badge--stock"><span class="dot" aria-hidden="true"></span>В наличии</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Горно-шахтное оборудование</p>
-            <h3 class="product-title"><button type="button" data-product="kp-1002">Винт натяжной с гайкой для конвейера С3</button></h3>
+            <h3 class="product-title"><a href="catalog/vint-natyazhnoy-s-gaykoy-s3.html">Винт натяжной с гайкой для конвейера С3</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Сталь 45</dd></div>
-              <div><dt>Изготовление</dt><dd>По чертежу / По образцу</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>4 200 ₽</b><span>/ шт.</span></p>
+              <p class="product-stock is-in">В наличии: 36 шт.</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Винт натяжной с гайкой для конвейера С3 · КП-1002" data-img="assets/img/p-screw-nut.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-1002" aria-label="Подробнее о товаре «Винт натяжной с гайкой для конвейера С3»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Винт натяжной с гайкой для конвейера С3 · КП-1002" data-img="assets/img/p-screw-nut.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/vint-natyazhnoy-s-gaykoy-s3.html" aria-label="Подробнее: Винт натяжной с гайкой для конвейера С3"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="product-card cut-sm" data-id="kp-1003">
           <div class="product-media">
             <img src="assets/img/p-sprocket-after.webp" alt="Звёздочка приводная тяговой цепи" width="900" height="863" loading="eager">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>12–15 дней</span></span>
+            <span class="badges"><span class="badge badge--stock"><span class="dot" aria-hidden="true"></span>В наличии</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Горно-шахтное оборудование</p>
-            <h3 class="product-title"><button type="button" data-product="kp-1003">Звёздочка приводная тяговой цепи</button></h3>
+            <h3 class="product-title"><a href="catalog/zvezdochka-privodnaya.html">Звёздочка приводная тяговой цепи</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Сталь 40Х</dd></div>
-              <div><dt>Изготовление</dt><dd>По образцу / Восстановление</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>38 500 ₽</b><span>/ шт.</span></p>
+              <p class="product-stock is-in">В наличии: 6 шт.</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Звёздочка приводная тяговой цепи · КП-1003" data-img="assets/img/p-sprocket-after.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-1003" aria-label="Подробнее о товаре «Звёздочка приводная тяговой цепи»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Звёздочка приводная тяговой цепи · КП-1003" data-img="assets/img/p-sprocket-after.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/zvezdochka-privodnaya.html" aria-label="Подробнее: Звёздочка приводная тяговой цепи"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="product-card cut-sm" data-id="kp-2001">
           <div class="product-media">
             <img src="assets/img/p-gears-set.webp" alt="Шестерни цилиндрические прямозубые" width="800" height="1001" loading="lazy">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>10–15 дней</span></span>
+            <span class="badges"><span class="badge badge--stock"><span class="dot" aria-hidden="true"></span>В наличии</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Шестерни и звёздочки</p>
-            <h3 class="product-title"><button type="button" data-product="kp-2001">Шестерни цилиндрические прямозубые</button></h3>
+            <h3 class="product-title"><a href="catalog/shesterni-tsilindricheskie.html">Шестерни цилиндрические прямозубые</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Сталь 40Х / 45</dd></div>
-              <div><dt>Изготовление</dt><dd>По чертежу / По образцу</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>14 900 ₽</b><span>/ шт.</span></p>
+              <p class="product-stock is-in">В наличии: 22 шт.</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Шестерни цилиндрические прямозубые · КП-2001" data-img="assets/img/p-gears-set.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-2001" aria-label="Подробнее о товаре «Шестерни цилиндрические прямозубые»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Шестерни цилиндрические прямозубые · КП-2001" data-img="assets/img/p-gears-set.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/shesterni-tsilindricheskie.html" aria-label="Подробнее: Шестерни цилиндрические прямозубые"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="product-card cut-sm" data-id="kp-2002">
           <div class="product-media">
             <img src="assets/img/p-bevel-spiral.webp" alt="Шестерня коническая с круговым зубом" width="800" height="1001" loading="lazy">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>12–15 дней</span></span>
+            <span class="badges"><span class="badge badge--stock"><span class="dot" aria-hidden="true"></span>В наличии</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Шестерни и звёздочки</p>
-            <h3 class="product-title"><button type="button" data-product="kp-2002">Шестерня коническая с круговым зубом</button></h3>
+            <h3 class="product-title"><a href="catalog/shesternya-konicheskaya-krugovoy-zub.html">Шестерня коническая с круговым зубом</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Сталь 20ХН3А</dd></div>
-              <div><dt>Изготовление</dt><dd>По чертежу / По образцу</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>46 700 ₽</b><span>/ шт.</span></p>
+              <p class="product-stock is-in">В наличии: 4 шт.</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Шестерня коническая с круговым зубом · КП-2002" data-img="assets/img/p-bevel-spiral.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-2002" aria-label="Подробнее о товаре «Шестерня коническая с круговым зубом»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Шестерня коническая с круговым зубом · КП-2002" data-img="assets/img/p-bevel-spiral.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/shesternya-konicheskaya-krugovoy-zub.html" aria-label="Подробнее: Шестерня коническая с круговым зубом"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="product-card cut-sm" data-id="kp-2003">
           <div class="product-media">
             <img src="assets/img/p-bevel-scan.webp" alt="Венец конический по 3D-скану" width="800" height="1001" loading="lazy">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>15–20 дней</span></span>
+            <span class="badges"><span class="badge badge--stock"><span class="dot" aria-hidden="true"></span>В наличии</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Шестерни и звёздочки</p>
-            <h3 class="product-title"><button type="button" data-product="kp-2003">Венец конический по 3D-скану</button></h3>
+            <h3 class="product-title"><a href="catalog/venets-konicheskiy.html">Венец конический по 3D-скану</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Сталь 20ХН3А</dd></div>
-              <div><dt>Изготовление</dt><dd>По образцу / Восстановление</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>89 000 ₽</b><span>/ шт.</span></p>
+              <p class="product-stock is-in">В наличии: 2 шт.</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Венец конический по 3D-скану · КП-2003" data-img="assets/img/p-bevel-scan.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-2003" aria-label="Подробнее о товаре «Венец конический по 3D-скану»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Венец конический по 3D-скану · КП-2003" data-img="assets/img/p-bevel-scan.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/venets-konicheskiy.html" aria-label="Подробнее: Венец конический по 3D-скану"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="product-card cut-sm" data-id="kp-2004">
           <div class="product-media">
             <img src="assets/img/i-helical.webp" alt="Шестерня косозубая крупномодульная" width="710" height="443" loading="lazy">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>12–15 дней</span><span class="badge badge--illus">Иллюстрация</span></span>
+            <span class="badges"><span class="badge badge--stock"><span class="dot" aria-hidden="true"></span>В наличии</span><span class="badge badge--illus">Иллюстрация</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Шестерни и звёздочки</p>
-            <h3 class="product-title"><button type="button" data-product="kp-2004">Шестерня косозубая крупномодульная</button></h3>
+            <h3 class="product-title"><a href="catalog/shesternya-kosozubaya.html">Шестерня косозубая крупномодульная</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Сталь 40ХН</dd></div>
-              <div><dt>Изготовление</dt><dd>По чертежу</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>57 300 ₽</b><span>/ шт.</span></p>
+              <p class="product-stock is-in">В наличии: 3 шт.</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Шестерня косозубая крупномодульная · КП-2004" data-img="assets/img/i-helical.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-2004" aria-label="Подробнее о товаре «Шестерня косозубая крупномодульная»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Шестерня косозубая крупномодульная · КП-2004" data-img="assets/img/i-helical.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/shesternya-kosozubaya.html" aria-label="Подробнее: Шестерня косозубая крупномодульная"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="product-card cut-sm" data-id="kp-3001">
           <div class="product-media">
             <img src="assets/img/p-bevel-pair.webp" alt="Пара коническая главной передачи" width="800" height="1001" loading="lazy">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>15–20 дней</span></span>
+            <span class="badges"><span class="badge badge--stock"><span class="dot" aria-hidden="true"></span>В наличии</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Спецтехника и грузовики</p>
-            <h3 class="product-title"><button type="button" data-product="kp-3001">Пара коническая главной передачи</button></h3>
+            <h3 class="product-title"><a href="catalog/para-konicheskaya-glavnoy-peredachi.html">Пара коническая главной передачи</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Сталь 20ХН3А</dd></div>
-              <div><dt>Изготовление</dt><dd>По образцу / Восстановление</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>124 000 ₽</b><span>/ шт.</span></p>
+              <p class="product-stock is-in">В наличии: 2 шт.</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Пара коническая главной передачи · КП-3001" data-img="assets/img/p-bevel-pair.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-3001" aria-label="Подробнее о товаре «Пара коническая главной передачи»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Пара коническая главной передачи · КП-3001" data-img="assets/img/p-bevel-pair.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/para-konicheskaya-glavnoy-peredachi.html" aria-label="Подробнее: Пара коническая главной передачи"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="product-card cut-sm" data-id="kp-3002">
           <div class="product-media">
             <img src="assets/img/i-disc.webp" alt="Диск тормозной для карьерной техники" width="710" height="443" loading="lazy">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>10–12 дней</span><span class="badge badge--illus">Иллюстрация</span></span>
+            <span class="badges"><span class="badge badge--stock"><span class="dot" aria-hidden="true"></span>В наличии</span><span class="badge badge--illus">Иллюстрация</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Спецтехника и грузовики</p>
-            <h3 class="product-title"><button type="button" data-product="kp-3002">Диск тормозной для карьерной техники</button></h3>
+            <h3 class="product-title"><a href="catalog/disk-tormoznoy.html">Диск тормозной для карьерной техники</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Чугун / сталь</dd></div>
-              <div><dt>Изготовление</dt><dd>По чертежу / По образцу</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>18 600 ₽</b><span>/ шт.</span></p>
+              <p class="product-stock is-in">В наличии: 14 шт.</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Диск тормозной для карьерной техники · КП-3002" data-img="assets/img/i-disc.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-3002" aria-label="Подробнее о товаре «Диск тормозной для карьерной техники»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Диск тормозной для карьерной техники · КП-3002" data-img="assets/img/i-disc.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/disk-tormoznoy.html" aria-label="Подробнее: Диск тормозной для карьерной техники"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="product-card cut-sm" data-id="kp-3003">
           <div class="product-media">
             <img src="assets/img/i-shafts.webp" alt="Вал-шестерня редуктора хода" width="600" height="600" loading="lazy">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>12–15 дней</span><span class="badge badge--illus">Иллюстрация</span></span>
+            <span class="badges"><span class="badge badge--stock"><span class="dot" aria-hidden="true"></span>В наличии</span><span class="badge badge--illus">Иллюстрация</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Спецтехника и грузовики</p>
-            <h3 class="product-title"><button type="button" data-product="kp-3003">Вал-шестерня редуктора хода</button></h3>
+            <h3 class="product-title"><a href="catalog/val-shesternya-reduktora-hoda.html">Вал-шестерня редуктора хода</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Сталь 40ХН2МА</dd></div>
-              <div><dt>Изготовление</dt><dd>По чертежу / По образцу</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>67 400 ₽</b><span>/ шт.</span></p>
+              <p class="product-stock is-in">В наличии: 5 шт.</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Вал-шестерня редуктора хода · КП-3003" data-img="assets/img/i-shafts.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-3003" aria-label="Подробнее о товаре «Вал-шестерня редуктора хода»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Вал-шестерня редуктора хода · КП-3003" data-img="assets/img/i-shafts.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/val-shesternya-reduktora-hoda.html" aria-label="Подробнее: Вал-шестерня редуктора хода"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="product-card cut-sm" data-id="kp-4001">
           <div class="product-media">
             <img src="assets/img/p-rings.webp" alt="Кольца опорные с пазами" width="800" height="1001" loading="lazy">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>7–10 дней</span></span>
+            <span class="badges"><span class="badge badge--stock"><span class="dot" aria-hidden="true"></span>В наличии</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Валы, втулки, кольца</p>
-            <h3 class="product-title"><button type="button" data-product="kp-4001">Кольца опорные с пазами</button></h3>
+            <h3 class="product-title"><a href="catalog/koltsa-opornye.html">Кольца опорные с пазами</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Сталь 45</dd></div>
-              <div><dt>Изготовление</dt><dd>По чертежу</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>5 300 ₽</b><span>/ шт.</span></p>
+              <p class="product-stock is-in">В наличии: 60 шт.</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Кольца опорные с пазами · КП-4001" data-img="assets/img/p-rings.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-4001" aria-label="Подробнее о товаре «Кольца опорные с пазами»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Кольца опорные с пазами · КП-4001" data-img="assets/img/p-rings.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/koltsa-opornye.html" aria-label="Подробнее: Кольца опорные с пазами"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="product-card cut-sm" data-id="kp-4002">
           <div class="product-media">
             <img src="assets/img/p-edm-part.webp" alt="Втулка с внутренним профилем" width="800" height="1001" loading="lazy">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>10–15 дней</span></span>
+            <span class="badges"><span class="badge badge--stock"><span class="dot" aria-hidden="true"></span>В наличии</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Валы, втулки, кольца</p>
-            <h3 class="product-title"><button type="button" data-product="kp-4002">Втулка с внутренним профилем</button></h3>
+            <h3 class="product-title"><a href="catalog/vtulka-s-vnutrennim-profilem.html">Втулка с внутренним профилем</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Сталь 40Х</dd></div>
-              <div><dt>Изготовление</dt><dd>По чертежу</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>9 800 ₽</b><span>/ шт.</span></p>
+              <p class="product-stock is-in">В наличии: 18 шт.</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Втулка с внутренним профилем · КП-4002" data-img="assets/img/p-edm-part.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-4002" aria-label="Подробнее о товаре «Втулка с внутренним профилем»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Втулка с внутренним профилем · КП-4002" data-img="assets/img/p-edm-part.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/vtulka-s-vnutrennim-profilem.html" aria-label="Подробнее: Втулка с внутренним профилем"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="product-card cut-sm" data-id="kp-5001">
           <div class="product-media">
             <img src="assets/img/i-mold.webp" alt="Пресс-форма для литья" width="710" height="443" loading="lazy">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>25–35 дней</span><span class="badge badge--illus">Иллюстрация</span></span>
+            <span class="badges"><span class="badge badge--order">Под заказ</span><span class="badge badge--illus">Иллюстрация</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Оснастка и литьё</p>
-            <h3 class="product-title"><button type="button" data-product="kp-5001">Пресс-форма для литья</button></h3>
+            <h3 class="product-title"><a href="catalog/press-forma-dlya-litya.html">Пресс-форма для литья</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Инструментальная сталь</dd></div>
-              <div><dt>Изготовление</dt><dd>По чертежу</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>25–35 дней + 3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>от 240 000 ₽</b><span>/ шт.</span></p>
+              <p class="product-stock">Под заказ · 25–35 дней</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Пресс-форма для литья · КП-5001" data-img="assets/img/i-mold.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-5001" aria-label="Подробнее о товаре «Пресс-форма для литья»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Пресс-форма для литья · КП-5001" data-img="assets/img/i-mold.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/press-forma-dlya-litya.html" aria-label="Подробнее: Пресс-форма для литья"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="product-card cut-sm" data-id="kp-5002">
           <div class="product-media">
             <img src="assets/img/i-casting.webp" alt="Отливки по газифицируемым моделям" width="710" height="443" loading="lazy">
-            <span class="badges"><span class="badge badge--lead"><svg width="12" height="12"><use href="#i-clock"/></svg>15–20 дней</span><span class="badge badge--illus">Иллюстрация</span></span>
+            <span class="badges"><span class="badge badge--order">Под заказ</span><span class="badge badge--illus">Иллюстрация</span></span>
             <span class="quick" aria-hidden="true">Подробнее <svg width="14" height="14"><use href="#i-arrow"/></svg></span>
           </div>
           <div class="product-body">
             <p class="product-cat">Оснастка и литьё</p>
-            <h3 class="product-title"><button type="button" data-product="kp-5002">Отливки по газифицируемым моделям</button></h3>
+            <h3 class="product-title"><a href="catalog/otlivki-lgm.html">Отливки по газифицируемым моделям</a></h3>
             <dl class="product-specs">
               <div><dt>Материал</dt><dd>Сталь, чугун, цветные сплавы</dd></div>
-              <div><dt>Изготовление</dt><dd>По чертежу / По образцу</dd></div>
+              <div><dt>Доставка по РФ</dt><dd>15–20 дней + 3–5 дней</dd></div>
             </dl>
+            <div class="product-buy">
+              <p class="product-price"><b>от 320 ₽</b><span>/ кг</span></p>
+              <p class="product-stock">Под заказ · 15–20 дней</p>
+            </div>
             <div class="product-foot">
-              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Отливки по газифицируемым моделям · КП-5002" data-img="assets/img/i-casting.webp" data-heading="Запросить цену">Запросить цену</button>
-              <button class="icon-btn icon-btn--sm" type="button" data-product="kp-5002" aria-label="Подробнее о товаре «Отливки по газифицируемым моделям»"><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--primary btn--sm" type="button" data-enquiry="Отливки по газифицируемым моделям · КП-5002" data-img="assets/img/i-casting.webp" data-heading="Заказать изделие">Заказать</button>
+              <a class="icon-btn icon-btn--sm" href="catalog/otlivki-lgm.html" aria-label="Подробнее: Отливки по газифицируемым моделям"><svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
@@ -492,7 +567,7 @@
             <aside class="product-card product-card--cta cut-sm" data-cta-card>
               <div style="display:grid;gap:14px">
                 <p class="eyebrow" style="color:rgba(238,241,244,.8)">Нет в каталоге?</p>
-                <p class="h3">Изготовим деталь по вашему чертежу</p>
+                <p class="h3">Индивидуальное изделие по вашему чертежу</p>
                 <p>Пришлите чертёж, эскиз или фото изношенной детали — рассчитаем стоимость и срок.</p>
                 <ul class="check-list">
                   <li>По образцу — без документации</li>
@@ -524,14 +599,14 @@
       <div class="section-head section-head--split">
         <div class="section-head" style="margin:0">
           <p class="eyebrow" data-reveal>Как заказать деталь из каталога</p>
-          <h2 class="h2" id="how-title" data-reveal style="--i:1">Заявка вместо корзины — <span class="hl">без оплаты на сайте</span></h2>
+          <h2 class="h2" id="how-title" data-reveal style="--i:1">Заказ через заявку — <span class="hl">без оплаты на сайте</span></h2>
         </div>
-        <p class="lead" data-reveal style="--i:2">Цена детали зависит от количества, материала и срока. Поэтому сначала уточняем задачу, а потом называем точную стоимость.</p>
+        <p class="lead" data-reveal style="--i:2">Цены указаны за штуку с НДС. Итоговую сумму и доставку фиксируем в счёте после подтверждения заявки — платить на сайте не нужно.</p>
       </div>
       <ol class="order-steps">
-        <li class="order-step cut" data-reveal><span class="num">/01</span><h3 class="h3">Оставьте заявку</h3><p>Нажмите «Запросить цену» в карточке или пришлите чертёж. Укажите количество и технику.</p></li>
-        <li class="order-step cut" data-reveal style="--i:1"><span class="num">/02</span><h3 class="h3">Получите расчёт</h3><p>Менеджер уточнит детали, согласует стоимость, срок и формат выполнения.</p></li>
-        <li class="order-step cut" data-reveal style="--i:2"><span class="num">/03</span><h3 class="h3">Заберите деталь</h3><p>Изготавливаем за 10–15 дней и отправляем в любой регион России.</p></li>
+        <li class="order-step cut" data-reveal><span class="num">/01</span><h3 class="h3">Выберите изделие</h3><p>Цена и остаток на складе указаны в карточке. Нажмите «Заказать» и укажите количество.</p></li>
+        <li class="order-step cut" data-reveal style="--i:1"><span class="num">/02</span><h3 class="h3">Получите счёт</h3><p>Менеджер подтвердит наличие, рассчитает доставку и выставит счёт.</p></li>
+        <li class="order-step cut" data-reveal style="--i:2"><span class="num">/03</span><h3 class="h3">Доставка 3–5 дней</h3><p>Отгружаем со склада в Новокузнецке и доставляем в любой регион России.</p></li>
       </ol>
 
       <div class="seo-text">
@@ -540,11 +615,11 @@
           <h2 class="h2" data-reveal style="--i:1;font-size:clamp(24px,2.6vw,38px)">Запчасти для спецтехники и горно-шахтного оборудования</h2>
         </div>
         <div class="cols" data-reveal style="--i:2">
-          <h3>Производство в Новокузнецке</h3>
-          <p>НПП «Контур+» изготавливает детали и узлы для спецтехники, горно-шахтного и промышленного оборудования. В каталоге — позиции, которые мы уже производили: детали скребковых конвейеров, шестерни, звёздочки, валы, втулки, оснастка и отливки.</p>
+          <h3>Прямой производитель</h3>
+          <p>НПП «Контур+» — прямой производитель деталей и узлов для спецтехники, горно-шахтного и промышленного оборудования. В каталоге — изделия, которые мы выпускаем серийно и держим на складе: детали скребковых конвейеров, шестерни, звёздочки, валы, втулки, а также оснастка и отливки под заказ.</p>
           <p>Если нужной детали нет в списке, изготовим её по чертежу, эскизу или образцу. Когда документации нет, снимаем геометрию 3D-сканером и восстанавливаем размеры изношенной детали.</p>
           <h3>Сроки вместо ожидания</h3>
-          <p>Оригинальные запчасти к импортной технике сегодня поставляются 3–4 месяца. Типовую деталь мы изготавливаем за 10–15 дней — техника возвращается в работу, не дожидаясь поставок от производителя.</p>
+          <p>Оригинальные запчасти к импортной технике сегодня поставляются 3–4 месяца. Изделия со склада мы доставляем по России за 3–5 дней, а новую деталь по чертежу изготавливаем за 10–15 дней — техника возвращается в работу, не дожидаясь поставок от производителя.</p>
           <h3>Технологии</h3>
           <p>Токарная обработка деталей диаметром до 700 мм и длиной до 1600 мм, фрезерная обработка на универсальных станках и ЧПУ, электроэрозионная обработка на станках DK 77, литьё по газифицируемым моделям, 3D-сканирование и цифровой контроль геометрии.</p>
         </div>
@@ -595,6 +670,8 @@
   </section>
 </main>
 
+<script type="application/json" id="catalog-data">{"cats":{"gsho":"Горно-шахтное оборудование","gears":"Шестерни и звёздочки","spec":"Спецтехника и грузовики","shafts":"Валы, втулки, кольца","tooling":"Оснастка и литьё"},"apps":{"conveyors":"Скребковые конвейеры","mining":"Карьерная техника","trucks":"Грузовики","reducers":"Редукторы","industrial":"Промышленное оборудование"},"methods":{"drawing":"По чертежу","sample":"По образцу","restore":"Восстановление"},"products":[{"id":"kp-1001","sku":"КП-1001","name":"Держатель цепи скребкового конвейера С3","cat":"gsho","apps":["conveyors"],"methods":["drawing","sample"],"price":6850,"stock":48,"material":"Сталь 40Х","kw":["с3","цепь","конвейер"],"order":0},{"id":"kp-1002","sku":"КП-1002","name":"Винт натяжной с гайкой для конвейера С3","cat":"gsho","apps":["conveyors"],"methods":["drawing","sample"],"price":4200,"stock":36,"material":"Сталь 45","kw":["с3","винт","гайка","конвейер"],"order":1},{"id":"kp-1003","sku":"КП-1003","name":"Звёздочка приводная тяговой цепи","cat":"gsho","apps":["conveyors","industrial"],"methods":["sample","restore"],"price":38500,"stock":6,"material":"Сталь 40Х","kw":["звездочка","привод","цепь"],"order":2},{"id":"kp-2001","sku":"КП-2001","name":"Шестерни цилиндрические прямозубые","cat":"gears","apps":["reducers","industrial"],"methods":["drawing","sample"],"price":14900,"stock":22,"material":"Сталь 40Х / 45","kw":["шестерня","зубчатое колесо"],"order":3},{"id":"kp-2002","sku":"КП-2002","name":"Шестерня коническая с круговым зубом","cat":"gears","apps":["reducers","mining"],"methods":["drawing","sample"],"price":46700,"stock":4,"material":"Сталь 20ХН3А","kw":["шестерня","коническая","круговой зуб"],"order":4},{"id":"kp-2003","sku":"КП-2003","name":"Венец конический по 3D-скану","cat":"gears","apps":["mining","trucks"],"methods":["sample","restore"],"price":89000,"stock":2,"material":"Сталь 20ХН3А","kw":["венец","коническая","3d","скан"],"order":5},{"id":"kp-2004","sku":"КП-2004","name":"Шестерня косозубая крупномодульная","cat":"gears","apps":["reducers","industrial"],"methods":["drawing"],"price":57300,"stock":3,"material":"Сталь 40ХН","kw":["шестерня","косозубая"],"order":6},{"id":"kp-3001","sku":"КП-3001","name":"Пара коническая главной передачи","cat":"spec","apps":["trucks","mining"],"methods":["sample","restore"],"price":124000,"stock":2,"material":"Сталь 20ХН3А","kw":["пара","главная передача","мост","грузовик"],"order":7},{"id":"kp-3002","sku":"КП-3002","name":"Диск тормозной для карьерной техники","cat":"spec","apps":["mining","trucks"],"methods":["drawing","sample"],"price":18600,"stock":14,"material":"Чугун / сталь","kw":["тормоз","диск"],"order":8},{"id":"kp-3003","sku":"КП-3003","name":"Вал-шестерня редуктора хода","cat":"spec","apps":["mining","reducers"],"methods":["drawing","sample"],"price":67400,"stock":5,"material":"Сталь 40ХН2МА","kw":["вал","вал-шестерня","редуктор"],"order":9},{"id":"kp-4001","sku":"КП-4001","name":"Кольца опорные с пазами","cat":"shafts","apps":["industrial"],"methods":["drawing"],"price":5300,"stock":60,"material":"Сталь 45","kw":["кольцо","втулка"],"order":10},{"id":"kp-4002","sku":"КП-4002","name":"Втулка с внутренним профилем","cat":"shafts","apps":["industrial","reducers"],"methods":["drawing"],"price":9800,"stock":18,"material":"Сталь 40Х","kw":["втулка","электроэрозия","профиль"],"order":11},{"id":"kp-5001","sku":"КП-5001","name":"Пресс-форма для литья","cat":"tooling","apps":["industrial"],"methods":["drawing"],"price":240000,"stock":0,"material":"Инструментальная сталь","kw":["пресс-форма","оснастка"],"order":12},{"id":"kp-5002","sku":"КП-5002","name":"Отливки по газифицируемым моделям","cat":"tooling","apps":["industrial","mining"],"methods":["drawing","sample"],"price":320,"stock":0,"material":"Сталь, чугун, цветные сплавы","kw":["литье","лгм","отливка"],"order":13}]}</script>
+
 <!-- ============ Footer ============ -->
 <footer class="site-footer" id="contacts">
   <div class="container">
@@ -626,7 +703,7 @@
       <div class="footer-col">
         <h3>Компания</h3>
         <ul>
-          <li><button type="button" data-section="О компании">О компании</button></li>
+          <li><a href="index.html#about">О компании</a></li>
           <li><a href="index.html#production">Оборудование</a></li>
           <li><a href="index.html#works">Выполненные работы</a></li>
           <li><button type="button" data-section="Статьи и новости">Статьи</button></li>
@@ -655,7 +732,7 @@
   </div>
 </footer>
 
-<!-- ============ Диалог: раздел вне демо / заявка / карточка товара ============ -->
+<!-- ============ Диалог: раздел в разработке / заявка ============ -->
 <dialog class="dialog" data-dialog aria-labelledby="dlg-section-title">
   <button class="dialog-close" type="button" data-close aria-label="Закрыть окно"><svg><use href="#i-close"/></svg></button>
   <div class="dialog-scroll" data-panel="section" hidden>
@@ -675,7 +752,6 @@
     </div>
   </div>
   <div class="dialog-scroll" data-panel="enquiry" hidden>
-    <button class="dialog-back" type="button" data-back-product hidden><svg><use href="#i-chev-l"/></svg>Вернуться к товару</button>
     <div class="dialog-head">
       <p class="eyebrow">Заявка</p>
       <h2 class="h3" id="dlg-enquiry-title" tabindex="-1" data-enquiry-title>Оставить заявку</h2>
@@ -708,35 +784,7 @@
       <button class="btn btn--ghost btn--sm" type="button" data-close>Закрыть</button>
     </div>
   </div>
-  <div class="dialog-scroll dialog-scroll--flush" data-panel="product" hidden>
-    <div class="pv">
-      <div class="pv-media">
-        <img src="assets/img/p-chain-holder.webp" alt="" width="800" height="1001" data-pv-img>
-        <span class="badge badge--illus" data-pv-illus hidden>Иллюстрация</span>
-        <div class="pv-thumbs" data-pv-thumbs></div>
-      </div>
-      <div class="pv-body">
-        <p class="pv-meta"><span class="cat" data-pv-cat></span><span data-pv-sku></span></p>
-        <h2 class="h3" id="dlg-product-title" tabindex="-1" data-pv-title>Товар</h2>
-        <p class="pv-desc" data-pv-desc></p>
-        <div class="pv-lead">
-          <div class="fast"><small>Изготовление в «Контур+»</small><b data-pv-lead></b></div>
-          <div class="slow"><small>Ожидание оригинала</small><b>90–120 дней</b></div>
-        </div>
-        <dl class="spec" data-pv-spec></dl>
-        <div class="pv-actions">
-          <button class="btn btn--primary" type="button" data-pv-request>Запросить цену</button>
-          <button class="btn btn--ghost" type="button" data-pv-drawing>По моему чертежу</button>
-        </div>
-        <p class="muted" style="font-size:13px">Цена зависит от количества, материала и срока — рассчитаем после заявки. Оплата на сайте не требуется.</p>
-      </div>
-    </div>
-  </div>
 </dialog>
-
-<!--JSON:START-->
-<script type="application/json" id="catalog-data">{"cats":{"gsho":"Горно-шахтное оборудование","gears":"Шестерни и звёздочки","spec":"Спецтехника и грузовики","shafts":"Валы, втулки, кольца","tooling":"Оснастка и литьё"},"apps":{"conveyors":"Скребковые конвейеры","mining":"Карьерная техника","trucks":"Грузовики","reducers":"Редукторы","industrial":"Промышленное оборудование"},"methods":{"drawing":"По чертежу","sample":"По образцу","restore":"Восстановление"},"products":[{"id":"kp-1001","sku":"КП-1001","name":"Держатель цепи скребкового конвейера С3","cat":"gsho","apps":["conveyors"],"methods":["drawing","sample"],"lead":"10–12 дней","leadMin":10,"material":"Сталь 40Х","desc":"Держатель тяговой цепи для скребкового конвейера типа С3. Серийная позиция: изготавливаем поштучно и партиями по чертежу или образцу заказчика.","specs":[["Тип конвейера","С3"],["Материал","Сталь 40Х"],["Обработка","Фрезерная, токарная"],["Термообработка","Улучшение — по требованию"],["Изготовление","По чертежу / по образцу"]],"img":"assets/img/p-chain-holder.webp","imgs":["assets/img/p-chain-holder.webp"],"illus":false,"kw":["с3","цепь","конвейер"],"order":0},{"id":"kp-1002","sku":"КП-1002","name":"Винт натяжной с гайкой для конвейера С3","cat":"gsho","apps":["conveyors"],"methods":["drawing","sample"],"lead":"7–10 дней","leadMin":7,"material":"Сталь 45","desc":"Винт и гайка для скребкового конвейера типа С3, используемого для перемещения сыпучего материала — угля, руды и т. п.","specs":[["Тип конвейера","С3"],["Материал","Сталь 45"],["Резьба","По чертежу заказчика"],["Комплект","Винт + гайка"],["Изготовление","По чертежу / по образцу"]],"img":"assets/img/p-screw-nut.webp","imgs":["assets/img/p-screw-nut.webp"],"illus":false,"kw":["с3","винт","гайка","конвейер"],"order":1},{"id":"kp-1003","sku":"КП-1003","name":"Звёздочка приводная тяговой цепи","cat":"gsho","apps":["conveyors","industrial"],"methods":["sample","restore"],"lead":"12–15 дней","leadMin":12,"material":"Сталь 40Х","desc":"Изготовлена по изношенному образцу: восстановили геометрию зуба и посадочные размеры, сохранили крепёжные отверстия под ступицу.","specs":[["Число зубьев","По образцу"],["Материал","Сталь 40Х"],["Термообработка","ТВЧ зубьев — по требованию"],["Обработка","Токарная, фрезерная"],["Изготовление","По образцу / восстановление"]],"img":"assets/img/p-sprocket-after.webp","imgs":["assets/img/p-sprocket-after.webp","assets/img/p-sprocket-before.webp"],"illus":false,"kw":["звездочка","привод","цепь"],"order":2},{"id":"kp-2001","sku":"КП-2001","name":"Шестерни цилиндрические прямозубые","cat":"gears","apps":["reducers","industrial"],"methods":["drawing","sample"],"lead":"10–15 дней","leadMin":10,"material":"Сталь 40Х / 45","desc":"Шестерни для редукторов и приводов оборудования. Изготавливаем отдельные позиции и комплекты для ремонта.","specs":[["Модуль","По чертежу"],["Материал","Сталь 40Х / 45"],["Шпоночный паз","Да, по чертежу"],["Термообработка","Улучшение, ТВЧ"],["Изготовление","По чертежу / по образцу"]],"img":"assets/img/p-gears-set.webp","imgs":["assets/img/p-gears-set.webp"],"illus":false,"kw":["шестерня","зубчатое колесо"],"order":3},{"id":"kp-2002","sku":"КП-2002","name":"Шестерня коническая с круговым зубом","cat":"gears","apps":["reducers","mining"],"methods":["drawing","sample"],"lead":"12–15 дней","leadMin":12,"material":"Сталь 20ХН3А","desc":"Коническая шестерня с круговым зубом для редукторов горной и карьерной техники.","specs":[["Тип зуба","Круговой"],["Материал","Сталь 20ХН3А"],["Термообработка","Цементация — по требованию"],["Контроль","Цифровой контроль геометрии"],["Изготовление","По чертежу / по образцу"]],"img":"assets/img/p-bevel-spiral.webp","imgs":["assets/img/p-bevel-spiral.webp"],"illus":false,"kw":["шестерня","коническая","круговой зуб"],"order":4},{"id":"kp-2003","sku":"КП-2003","name":"Венец конический по 3D-скану","cat":"gears","apps":["mining","trucks"],"methods":["sample","restore"],"lead":"15–20 дней","leadMin":15,"material":"Сталь 20ХН3А","desc":"Геометрию сняли 3D-сканером Scanform L5, построили цифровую модель и изготовили новую деталь без исходных чертежей.","specs":[["Исходные данные","Изношенный образец"],["Оцифровка","Scanform L5"],["Материал","Сталь 20ХН3А"],["Контроль","Сравнение с моделью"],["Изготовление","По образцу"]],"img":"assets/img/p-bevel-scan.webp","imgs":["assets/img/p-bevel-scan.webp"],"illus":false,"kw":["венец","коническая","3d","скан"],"order":5},{"id":"kp-2004","sku":"КП-2004","name":"Шестерня косозубая крупномодульная","cat":"gears","apps":["reducers","industrial"],"methods":["drawing"],"lead":"12–15 дней","leadMin":12,"material":"Сталь 40ХН","desc":"Косозубая шестерня для тяжелонагруженных редукторов промышленного оборудования.","specs":[["Тип зуба","Косой"],["Материал","Сталь 40ХН"],["Термообработка","Улучшение, ТВЧ"],["Изготовление","По чертежу"]],"img":"assets/img/i-helical.webp","imgs":["assets/img/i-helical.webp"],"illus":true,"kw":["шестерня","косозубая"],"order":6},{"id":"kp-3001","sku":"КП-3001","name":"Пара коническая главной передачи","cat":"spec","apps":["trucks","mining"],"methods":["sample","restore"],"lead":"15–20 дней","leadMin":15,"material":"Сталь 20ХН3А","desc":"Изношенная пара заменена новой, изготовленной по образцу. На фото — деталь до и после.","specs":[["Комплект","Шестерня + венец"],["Материал","Сталь 20ХН3А"],["Термообработка","Цементация"],["Изготовление","По образцу"]],"img":"assets/img/p-bevel-pair.webp","imgs":["assets/img/p-bevel-pair.webp"],"illus":false,"kw":["пара","главная передача","мост","грузовик"],"order":7},{"id":"kp-3002","sku":"КП-3002","name":"Диск тормозной для карьерной техники","cat":"spec","apps":["mining","trucks"],"methods":["drawing","sample"],"lead":"10–12 дней","leadMin":10,"material":"Чугун / сталь","desc":"Тормозной диск для самосвалов и погрузчиков. Материал и размеры — по чертежу или образцу.","specs":[["Материал","Чугун / сталь"],["Обработка","Токарная"],["Балансировка","По требованию"],["Изготовление","По чертежу / по образцу"]],"img":"assets/img/i-disc.webp","imgs":["assets/img/i-disc.webp"],"illus":true,"kw":["тормоз","диск"],"order":8},{"id":"kp-3003","sku":"КП-3003","name":"Вал-шестерня редуктора хода","cat":"spec","apps":["mining","reducers"],"methods":["drawing","sample"],"lead":"12–15 дней","leadMin":12,"material":"Сталь 40ХН2МА","desc":"Вал-шестерня для редукторов хода экскаваторов и бульдозеров.","specs":[["Длина","До 1600 мм"],["Материал","Сталь 40ХН2МА"],["Термообработка","ТВЧ"],["Изготовление","По чертежу / по образцу"]],"img":"assets/img/i-shafts.webp","imgs":["assets/img/i-shafts.webp"],"illus":true,"kw":["вал","вал-шестерня","редуктор"],"order":9},{"id":"kp-4001","sku":"КП-4001","name":"Кольца опорные с пазами","cat":"shafts","apps":["industrial"],"methods":["drawing"],"lead":"7–10 дней","leadMin":7,"material":"Сталь 45","desc":"Опорные кольца с пазами под шпонку. Токарная и фрезерная обработка по чертежу.","specs":[["Диаметр","До 700 мм"],["Материал","Сталь 45"],["Обработка","Токарная, фрезерная"],["Изготовление","По чертежу"]],"img":"assets/img/p-rings.webp","imgs":["assets/img/p-rings.webp"],"illus":false,"kw":["кольцо","втулка"],"order":10},{"id":"kp-4002","sku":"КП-4002","name":"Втулка с внутренним профилем","cat":"shafts","apps":["industrial","reducers"],"methods":["drawing"],"lead":"10–15 дней","leadMin":10,"material":"Сталь 40Х","desc":"Внутренний профиль вырезан на электроэрозионном станке DK 7745 — без механического воздействия на тонкие стенки.","specs":[["Технология","Электроэрозионная обработка"],["Оборудование","DK 7745"],["Материал","Сталь 40Х"],["Изготовление","По чертежу"]],"img":"assets/img/p-edm-part.webp","imgs":["assets/img/p-edm-part.webp"],"illus":false,"kw":["втулка","электроэрозия","профиль"],"order":11},{"id":"kp-5001","sku":"КП-5001","name":"Пресс-форма для литья","cat":"tooling","apps":["industrial"],"methods":["drawing"],"lead":"25–35 дней","leadMin":25,"material":"Инструментальная сталь","desc":"Технологическая подготовка, изготовление пресс-формы и тестирование готовой продукции.","specs":[["Этапы","Подготовка, изготовление, испытания"],["Материал","Инструментальная сталь"],["Изготовление","По чертежу"]],"img":"assets/img/i-mold.webp","imgs":["assets/img/i-mold.webp"],"illus":true,"kw":["пресс-форма","оснастка"],"order":12},{"id":"kp-5002","sku":"КП-5002","name":"Отливки по газифицируемым моделям","cat":"tooling","apps":["industrial","mining"],"methods":["drawing","sample"],"lead":"15–20 дней","leadMin":15,"material":"Сталь, чугун, цветные сплавы","desc":"Точные литые заготовки сложной геометрии без разъёмных форм и стержней — с минимальными припусками на механическую обработку.","specs":[["Технология","ЛГМ"],["Материалы","Сталь, чугун, цветные сплавы"],["Изготовление","По чертежу / по образцу"]],"img":"assets/img/i-casting.webp","imgs":["assets/img/i-casting.webp"],"illus":true,"kw":["литье","лгм","отливка"],"order":13}]}</script>
-<!--JSON:END-->
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/catalog.js" defer></script>
 </body>
