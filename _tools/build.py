@@ -3,7 +3,7 @@
 
 Запуск из корня проекта:  python3 _tools/build.py
 
-Берёт общие блоки (иконки, шапку, подвал, окно заявки) из index.html,
+Берёт общие блоки (иконки, шапку, подвал, окно заявки) из redesign.html,
 шаблон каталога из _tools/catalog-main.tpl и данные изделий ниже.
 Пишет catalog.html и страницы изделий catalog/<slug>.html.
 Цены, остатки и характеристики — демонстрационные.
@@ -166,14 +166,14 @@ def count(pred):
     return sum(1 for p in P if pred(p))
 
 
-# ---------- общие блоки из index.html ----------
+# ---------- общие блоки из redesign.html ----------
 def between(s, a, b, include_b=False):
     i = s.index(a)
     j = s.index(b, i)
     return s[i:j + (len(b) if include_b else 0)]
 
 
-IDX = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+IDX = open(os.path.join(ROOT, "redesign.html"), encoding="utf-8").read()
 SPRITE = between(IDX, '<svg width="0" height="0"', "</svg>\n", True)
 HEADER = between(IDX, "<!-- ============ Header ============ -->", '<main id="main">')
 HEADER = HEADER.replace('class="site-header" data-header', 'class="site-header site-header--solid" data-header')
@@ -188,7 +188,7 @@ def rebase(s, prefix):
     """Относительные пути для страниц во вложенной папке."""
     if not prefix:
         return s
-    return re.sub(r'((?:href|src|data-img)=")(assets/|index\.html|catalog\.html|catalog/)', r"\1" + prefix + r"\2", s)
+    return re.sub(r'((?:href|src|data-img)=")(assets/|redesign\.html|index\.html|catalog\.html|catalog/|variant-2/)', r"\1" + prefix + r"\2", s)
 
 
 def head(title, desc, prefix, ld):
@@ -341,7 +341,7 @@ def product_page(p):
     <div class="container">
       <nav aria-label="Хлебные крошки">
         <ol class="crumbs" data-anim-in style="--d:0">
-          <li><a href="../index.html">Главная</a></li>
+          <li><a href="../redesign.html">Главная</a></li>
           <li><a href="../catalog.html">Каталог продукции</a></li>
           <li><a href="../catalog.html?cat={p["cat"]}">{e(CAT[p["cat"]])}</a></li>
           <li><span aria-current="page">{e(p["name"])}</span></li>
@@ -467,3 +467,5 @@ if __name__ == "__main__":
     for p in P:
         product_page(p)
     print(f"catalog.html + {len(P)} страниц изделий в catalog/")
+    import build_v2  # вариант 2 использует те же данные изделий
+    build_v2.main()

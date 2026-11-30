@@ -5,7 +5,7 @@
     <div class="container">
       <nav aria-label="Хлебные крошки">
         <ol class="crumbs" data-anim-in style="--d:0">
-          <li><a href="index.html">Главная</a></li>
+          <li><a href="redesign.html">Главная</a></li>
           <li><span aria-current="page">Каталог продукции</span></li>
         </ol>
       </nav>
