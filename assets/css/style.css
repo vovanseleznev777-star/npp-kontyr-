@@ -1161,7 +1161,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 /* ---------- Pass 2 fixes ---------- */
 /* Tektur: только верхний регистр (строчная «д» читается как латинская g) */
 .cover-stat b, .bp-tag b, .bp-tag span, .track-value, .fact b, .eq-card-body b, .pv-lead b, .product-title, .product-title button,
-.contact-phone, .dropzone b, .step-day, .num, .cat-count, .result-count, .cat-tab, .hero-coords, .map-coords, .product-sku { text-transform: uppercase; }
+.contact-phone, .dropzone b, .step-day, .num, .compare-scale, .cat-count, .result-count, .cat-tab, .hero-coords, .map-coords, .product-sku { text-transform: uppercase; }
 .bp-tag span { font-family: var(--font-head); font-size: 10.5px; letter-spacing: 0.08em; }
 .dropzone b { font-family: var(--font-body); text-transform: none; }
 .cover-stat b em, .fact b em { font-size: 0.62em; letter-spacing: 0.04em; margin-left: 2px; }
